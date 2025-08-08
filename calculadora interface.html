@@ -1,0 +1,62 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <title>Calculadora Simples com Resultado na Página</title>
+</head>
+<body>
+    <h1>Calculadora Simples</h1>
+
+    <label for="num1">Digite o primeiro número:</label><br>
+    <input type="number" id="num1" step="any" required><br><br>
+
+    <label for="operacao">Digite a operação (+, -, *, /):</label><br>
+    <input type="text" id="operacao" maxlength="1" pattern="[+\-*/]" title="Digite +, -, * ou /" required><br><br>
+
+    <label for="num2">Digite o segundo número:</label><br>
+    <input type="number" id="num2" step="any" required><br><br>
+
+    <button onclick="calcular()">Calcular</button>
+
+    <h2>Resultado: <span id="resultado"></span></h2>
+
+    <script>
+function calcular() {
+  const num1 = parseFloat(document.getElementById('num1').value);
+  const num2 = parseFloat(document.getElementById('num2').value);
+  const operacao = document.getElementById('operacao').value;
+
+  let resultado;
+
+  if (isNaN(num1) || isNaN(num2)) {
+    alert('Por favor, insira números válidos.');
+    return;
+  }
+
+  switch (operacao) {
+    case '+':
+      resultado = num1 + num2;
+      break;
+    case '-':
+      resultado = num1 - num2;
+      break;
+    case '*':
+      resultado = num1 * num2;
+      break;
+    case '/':
+      if (num2 === 0) {
+        alert('Erro: divisão por zero!');
+        return;
+      }
+      resultado = num1 / num2;
+      break;
+    default:
+      alert('Operação inválida! Use +, -, * ou /.');
+      return;
+  }
+
+  document.getElementById('resultado').textContent = resultado;
+}
+    </script>
+</body>
+</html>
